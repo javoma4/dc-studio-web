@@ -405,8 +405,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
       <h2>Pošlete poptávku</h2>
       <p>Stačí pár vět o objektu a co potřebujete. Pomůže fotka střechy nebo rozvaděče a roční spotřeba elektřiny.</p>
     </div>
-    <iframe name="fs-frame" id="fs-frame" title="Odeslání formuláře" hidden></iframe>
-    <form class="qform" id="poptavka" target="fs-frame" action="https://formsubmit.co/javorcek@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+    <form class="qform" id="poptavka" action="https://formsubmit.co/javorcek@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" value="Nová poptávka z dc-studio.cz">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://dc-studio.cz/dekujeme.html">
@@ -581,33 +580,15 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
     if (total() > MAX_BYTES) showErr('Přílohy mají dohromady víc než 10 MB. Odeberte některý soubor nebo fotky zmenšete.');
     render();
   });
-  var frame = document.getElementById('fs-frame');
-  var sent = document.getElementById('sent');
   var btn = form.querySelector('button[type=submit]');
   var check = document.getElementById('f-check');
   var qa, qb;
   function newQ() { qa = 2 + Math.floor(Math.random() * 7); qb = 1 + Math.floor(Math.random() * 8); document.getElementById('f-q').textContent = qa + ' + ' + qb; }
   newQ();
-  var shownAt = Date.now(), sending = false, timer = null;
-  function done(ok) {
-    sending = false; clearTimeout(timer);
-    btn.disabled = false; btn.textContent = 'Odeslat poptávku';
-    slots.forEach(function (s) { s.disabled = false; });
-    if (ok) {
-      form.reset(); chosen = []; render(); newQ();
-      sent.hidden = false; sent.focus();
-    } else {
-      showErr('Poptávku se nepodařilo odeslat. Zkuste to prosím znovu za chvíli, nebo nám zavolejte či napište e-mail (kontakt najdete níže).');
-    }
-  }
-  frame.addEventListener('load', function () {
-    if (!sending) return;
-    var ok = false;
-    try { ok = /dekujeme\.html$/.test(frame.contentWindow.location.pathname); } catch (x) { ok = false; }
-    done(ok);
-  });
+  var shownAt = Date.now(), sending = false;
+  window.addEventListener('pageshow', function () { sending = false; btn.disabled = false; btn.textContent = 'Odeslat poptávku'; });
   form.addEventListener('submit', function (e) {
-    showErr(''); sent.hidden = true;
+    showErr('');
     if (sending) { e.preventDefault(); return; }
     if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
     if (parseInt(check.value, 10) !== qa + qb) { e.preventDefault(); showErr('Výsledek ověřovacího příkladu nesedí. Zkuste to prosím znovu.'); check.focus(); return; }
@@ -623,8 +604,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
     } catch (x) {
       if (chosen.length) { e.preventDefault(); showErr('Váš prohlížeč nepodporuje přikládání souborů. Pošlete je prosím e-mailem, adresu najdete v části Kontakt.'); return; }
     }
-    sending = true; btn.disabled = true; btn.textContent = 'Odesílám…';
-    timer = setTimeout(function () { if (sending) done(false); }, 90000);
+    sending = true; btn.textContent = 'Odesílám…';
   });
 })();
 </script>
