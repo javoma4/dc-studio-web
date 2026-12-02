@@ -141,6 +141,9 @@ section.block { padding-block: 72px; }
 .files li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .ferr { color: #C0392B; font-size: 0.88rem; font-weight: 600; }
 .fnote { font-size: 0.82rem; color: var(--muted); }
+.qform label.consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.qform label.consent input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--sun); padding: 0; }
+.consent a { color: var(--copper); }
 .fnote a { color: var(--copper); }
 .qform .btn.primary { justify-self: start; cursor: pointer; font: 600 1rem var(--f-body); }
 .hp { position: absolute; left: -9999px; }
@@ -418,7 +421,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         <input type="file" name="attachment1"><input type="file" name="attachment2"><input type="file" name="attachment3"><input type="file" name="attachment4"><input type="file" name="attachment5">
       </div>
       <p class="ferr" id="f-err" role="alert" hidden></p>
-      <p class="fnote">Po odeslání proběhne krátké ověření, že nejste robot (reCAPTCHA). Informace o zpracování osobních údajů najdete v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</p>
+      <label class="consent" for="f-consent"><input id="f-consent" type="checkbox" required><span>Souhlasím, že po odeslání proběhne ověření Google reCAPTCHA na stránce služby FormSubmit, při kterém mohou být použity cookies a údaje předány společnosti Google. Více v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</span></label>
       <button type="submit" class="btn primary">Odeslat poptávku</button>
     </form>
     <div class="info">
@@ -470,7 +473,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         <summary>Cookies</summary>
         <div class="body">
           <p>Tento web nepoužívá cookies ani analytické a reklamní nástroje a nesleduje vaše chování. Proto se vás neptáme na souhlas s cookies.</p>
-          <p>Po odeslání poptávkového formuláře se zobrazí ověřovací stránka služby FormSubmit s Google reCAPTCHA, která chrání formulář před spamem. Na této stránce může Google používat vlastní cookies podle svých zásad.</p>
+          <p>Výjimkou je odeslání poptávkového formuláře. Teprve po vašem souhlasu zaškrtnutím políčka a odeslání se otevře ověřovací stránka služby FormSubmit s Google reCAPTCHA, která chrání formulář před spamem. Tato stránka už není součástí našeho webu a Google na ní může používat vlastní cookies a zpracovávat údaje podle svých zásad (policies.google.com/privacy). Pokud souhlas nechcete dát, pošlete nám poptávku e-mailem nebo zavolejte.</p>
           <p>Poskytovatel hostingu může při zobrazení stránky technicky zaznamenat IP adresu a údaje o prohlížeči, a to pouze pro zajištění provozu a bezpečnosti.</p>
         </div>
       </details>
@@ -487,7 +490,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
 <footer>
   <div class="wrap">
     <span>© 2026 Ing. Martin Javorček · IČO 21548331 · <a href="#pravni-informace" id="legal-open" aria-controls="pravni-informace" aria-expanded="false">Právní informace</a> · <a href="https://www.protectalab.cz" target="_blank" rel="noopener">protectalab.cz</a></span>
-    <span>Projektování · Realizace · Servis elektro</span>
+    <span>Web nepoužívá cookies · Projektování · Realizace · Servis elektro</span>
   </div>
 </footer>
 
