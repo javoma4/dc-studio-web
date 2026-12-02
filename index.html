@@ -407,7 +407,8 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
     </div>
     <form class="qform" id="poptavka" action="https://formsubmit.co/javorcek@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" value="Nová poptávka z dc-studio.cz">
-      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_template" value="box">
+      <input type="hidden" name="_replyto" id="f-replyto" value="">
       <input type="hidden" name="_next" value="https://dc-studio.cz/dekujeme.html">
       <input type="hidden" name="_captcha" value="false">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -417,11 +418,11 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         <label for="f-phone"><span class="lt">Telefon <span class="opt">(nepovinné)</span></span><input id="f-phone" name="Telefon" type="tel" autocomplete="tel"></label>
       </div>
       <div class="row">
-        <label for="f-email"><span class="lt">E-mail</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
-        <label for="f-place"><span class="lt">Místo realizace <span class="opt">(obec)</span></span><input id="f-place" name="Místo realizace" type="text"></label>
+        <label for="f-email"><span class="lt">E-mail</span><input id="f-email" name="E-mail" type="email" autocomplete="email" required></label>
+        <label for="f-place"><span class="lt">Místo realizace <span class="opt">(obec)</span></span><input id="f-place" name="Místo realizace" type="text"></label>
       </div>
       <label for="f-type"><span class="lt">O co máte zájem</span>
-        <select id="f-type" name="Typ poptávky">
+        <select id="f-type" name="Typ poptávky">
           <option>Fotovoltaická elektrárna</option>
           <option>Hromosvod / ochrana před bleskem</option>
           <option>FVE i hromosvod</option>
@@ -430,7 +431,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
           <option>Jiné elektro</option>
         </select>
       </label>
-      <label for="f-msg"><span class="lt">Popis poptávky</span><textarea id="f-msg" name="Zpráva" placeholder="Typ objektu, co potřebujete, případně roční spotřeba elektřiny" required></textarea></label>
+      <label for="f-msg"><span class="lt">Popis poptávky</span><textarea id="f-msg" name="Popis" placeholder="Typ objektu, co potřebujete, případně roční spotřeba elektřiny" required></textarea></label>
       <label class="drop" for="f-files">
         <strong>Přiložit soubory</strong>
         <small>Fotky střechy nebo rozvaděče, výkresy, PDF. Nejvýše 5 souborů, celkem do 10 MB.</small>
@@ -438,7 +439,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
       </label>
       <ul class="files" id="f-list"></ul>
       <div id="f-slots" hidden>
-        <input type="file" name="attachment1"><input type="file" name="attachment2"><input type="file" name="attachment3"><input type="file" name="attachment4"><input type="file" name="attachment5">
+        <input type="file" name="Příloha 1"><input type="file" name="Příloha 2"><input type="file" name="Příloha 3"><input type="file" name="Příloha 4"><input type="file" name="Příloha 5">
       </div>
       <p class="ferr" id="f-err" role="alert" hidden></p>
       <label for="f-check" class="check"><span class="lt">Ověření, že nejste robot: kolik je <span id="f-q">3 + 4</span>?</span><input id="f-check" type="text" inputmode="numeric" autocomplete="off" required></label>
@@ -604,6 +605,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
     } catch (x) {
       if (chosen.length) { e.preventDefault(); showErr('Váš prohlížeč nepodporuje přikládání souborů. Pošlete je prosím e-mailem, adresu najdete v části Kontakt.'); return; }
     }
+    document.getElementById('f-replyto').value = document.getElementById('f-email').value;
     sending = true; btn.textContent = 'Odesílám…';
   });
 })();
