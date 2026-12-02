@@ -127,6 +127,8 @@ section.block { padding-block: 72px; }
 .partner { margin-top: 28px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface); }
 .partner a { font-weight: 600; color: var(--copper); text-underline-offset: 4px; }
 .legal { border-top: 1px solid var(--line); }
+.legal-close { justify-self: start; margin-top: 6px; font: 600 0.9rem var(--f-body); padding: 8px 14px; background: transparent; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+.legal-close:hover { border-color: var(--ink); }
 .legal .items { display: grid; gap: 0; border-top: 2px solid var(--ink); max-width: 860px; }
 .legal details { border-bottom: 1px solid var(--line); }
 .legal summary { cursor: pointer; padding: 16px 0; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
@@ -345,11 +347,12 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
   </div>
 </section>
 
-<section class="block legal" id="pravni-informace">
+<section class="block legal" id="pravni-informace" hidden>
   <div class="wrap">
-    <div class="head">
+    <div class="head legal-head">
       <p class="label">Právní informace</p>
       <h2>Provozovatel, osobní údaje a cookies</h2>
+      <button type="button" class="legal-close" id="legal-close">Zavřít právní informace</button>
     </div>
     <div class="items">
       <details open>
@@ -394,9 +397,34 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Ing. Martin Javorček · IČO 21548331 · <a href="#pravni-informace">Právní informace</a> · <a href="https://www.protectalab.cz" target="_blank" rel="noopener">protectalab.cz</a></span>
+    <span>© 2026 Ing. Martin Javorček · IČO 21548331 · <a href="#pravni-informace" id="legal-open" aria-controls="pravni-informace" aria-expanded="false">Právní informace</a> · <a href="https://www.protectalab.cz" target="_blank" rel="noopener">protectalab.cz</a></span>
     <span>Projektování · Realizace · Servis elektro</span>
   </div>
 </footer>
+
+<script>
+(function () {
+  var sec = document.getElementById('pravni-informace');
+  var link = document.getElementById('legal-open');
+  var close = document.getElementById('legal-close');
+  function show(scroll) {
+    sec.hidden = false; link.setAttribute('aria-expanded', 'true');
+    if (scroll) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function hide() {
+    sec.hidden = true; link.setAttribute('aria-expanded', 'false');
+    if (location.hash === '#pravni-informace') history.replaceState(null, '', location.pathname + location.search);
+    link.focus();
+  }
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (sec.hidden) { show(true); try { history.replaceState(null, '', '#pravni-informace'); } catch (err) {} } else { hide(); }
+  });
+  close.addEventListener('click', hide);
+  function fromHash() { if (location.hash === '#pravni-informace') show(true); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>
