@@ -146,6 +146,8 @@ section.block { padding-block: 72px; }
 .consent a { color: var(--copper); }
 .fnote a { color: var(--copper); }
 .qform .btn.primary { justify-self: start; cursor: pointer; font: 600 1rem var(--f-body); }
+.qform .btn.primary[disabled] { opacity: 0.6; cursor: progress; }
+.qform label.check { max-width: 22rem; }
 .hp { position: absolute; left: -9999px; }
 .sent { padding: 18px; border: 2px solid var(--sun); background: var(--copper-soft); }
 .sent strong { font-family: var(--f-display); }
@@ -403,12 +405,14 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
       <h2>Pošlete poptávku</h2>
       <p>Stačí pár vět o objektu a co potřebujete. Pomůže fotka střechy nebo rozvaděče a roční spotřeba elektřiny.</p>
     </div>
-    <form class="qform" id="poptavka" action="https://formsubmit.co/javorcek@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+    <iframe name="fs-frame" id="fs-frame" title="Odeslání formuláře" hidden></iframe>
+    <form class="qform" id="poptavka" target="fs-frame" action="https://formsubmit.co/javorcek@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" value="Nová poptávka z dc-studio.cz">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://dc-studio.cz/#odeslano">
+      <input type="hidden" name="_next" value="https://dc-studio.cz/dekujeme.html">
+      <input type="hidden" name="_captcha" value="false">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="sent" id="sent" hidden><strong>Děkujeme, poptávka je odeslaná.</strong> Ozveme se vám do dvou pracovních dnů.</div>
+      <div class="sent" id="sent" role="status" tabindex="-1" hidden><strong>Děkujeme, poptávka je odeslaná.</strong> Ozveme se vám do dvou pracovních dnů.</div>
       <div class="row">
         <label for="f-name"><span class="lt">Jméno a příjmení / firma</span><input id="f-name" name="Jméno" type="text" autocomplete="name" required></label>
         <label for="f-phone"><span class="lt">Telefon <span class="opt">(nepovinné)</span></span><input id="f-phone" name="Telefon" type="tel" autocomplete="tel"></label>
@@ -438,7 +442,8 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         <input type="file" name="attachment1"><input type="file" name="attachment2"><input type="file" name="attachment3"><input type="file" name="attachment4"><input type="file" name="attachment5">
       </div>
       <p class="ferr" id="f-err" role="alert" hidden></p>
-      <label class="consent" for="f-consent"><input id="f-consent" type="checkbox" required><span>Souhlasím, že po odeslání proběhne ověření Google reCAPTCHA na stránce služby FormSubmit, při kterém mohou být použity cookies a údaje předány společnosti Google. Více v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</span></label>
+      <label for="f-check" class="check"><span class="lt">Ověření, že nejste robot: kolik je <span id="f-q">3 + 4</span>?</span><input id="f-check" type="text" inputmode="numeric" autocomplete="off" required></label>
+      <p class="fnote">Informace o zpracování osobních údajů najdete v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</p>
       <button type="submit" class="btn primary">Odeslat poptávku</button>
     </form>
     <div class="info">
@@ -490,7 +495,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         <summary>Cookies</summary>
         <div class="body">
           <p>Tento web nepoužívá cookies ani analytické a reklamní nástroje a nesleduje vaše chování. Okno s nastavením cookies je předpřipravené pro budoucí funkce webu. Vaši volbu si ukládáme jen ve vašem prohlížeči (localStorage), abychom se neptali opakovaně, a změnit ji můžete kdykoli přes odkaz Nastavení cookies v patičce.</p>
-          <p>Výjimkou je odeslání poptávkového formuláře. Teprve po vašem souhlasu zaškrtnutím políčka a odeslání se otevře ověřovací stránka služby FormSubmit s Google reCAPTCHA, která chrání formulář před spamem. Tato stránka už není součástí našeho webu a Google na ní může používat vlastní cookies a zpracovávat údaje podle svých zásad (policies.google.com/privacy). Pokud souhlas nechcete dát, pošlete nám poptávku e-mailem nebo zavolejte.</p>
+          <p>Poptávkový formulář chráníme před spamem jednoduchým ověřovacím příkladem přímo na našem webu, bez služeb Googlu a bez cookies. Vyplněné údaje a přílohy doručuje na náš e-mail služba FormSubmit (formsubmit.co).</p>
           <p>Poskytovatel hostingu může při zobrazení stránky technicky zaznamenat IP adresu a údaje o prohlížeči, a to pouze pro zajištění provozu a bezpečnosti.</p>
         </div>
       </details>
@@ -576,9 +581,37 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
     if (total() > MAX_BYTES) showErr('Přílohy mají dohromady víc než 10 MB. Odeberte některý soubor nebo fotky zmenšete.');
     render();
   });
+  var frame = document.getElementById('fs-frame');
+  var sent = document.getElementById('sent');
+  var btn = form.querySelector('button[type=submit]');
+  var check = document.getElementById('f-check');
+  var qa, qb;
+  function newQ() { qa = 2 + Math.floor(Math.random() * 7); qb = 1 + Math.floor(Math.random() * 8); document.getElementById('f-q').textContent = qa + ' + ' + qb; }
+  newQ();
+  var shownAt = Date.now(), sending = false, timer = null;
+  function done(ok) {
+    sending = false; clearTimeout(timer);
+    btn.disabled = false; btn.textContent = 'Odeslat poptávku';
+    slots.forEach(function (s) { s.disabled = false; });
+    if (ok) {
+      form.reset(); chosen = []; render(); newQ();
+      sent.hidden = false; sent.focus();
+    } else {
+      showErr('Poptávku se nepodařilo odeslat. Zkuste to prosím znovu za chvíli, nebo nám zavolejte či napište e-mail (kontakt najdete níže).');
+    }
+  }
+  frame.addEventListener('load', function () {
+    if (!sending) return;
+    var ok = false;
+    try { ok = /dekujeme\.html$/.test(frame.contentWindow.location.pathname); } catch (x) { ok = false; }
+    done(ok);
+  });
   form.addEventListener('submit', function (e) {
-    showErr('');
+    showErr(''); sent.hidden = true;
+    if (sending) { e.preventDefault(); return; }
     if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+    if (parseInt(check.value, 10) !== qa + qb) { e.preventDefault(); showErr('Výsledek ověřovacího příkladu nesedí. Zkuste to prosím znovu.'); check.focus(); return; }
+    if (form.querySelector('[name=_honey]').value || Date.now() - shownAt < 3000) { e.preventDefault(); return; }
     if (chosen.length > MAX_FILES || total() > MAX_BYTES) { e.preventDefault(); showErr('Přílohy překračují limit 5 souborů nebo 10 MB.'); return; }
     try {
       slots.forEach(function (s, i) {
@@ -588,25 +621,23 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         s.disabled = !chosen[i];
       });
     } catch (x) {
-      if (chosen.length) { e.preventDefault(); showErr('Váš prohlížeč nepodporuje přikládání souborů. Pošlete je prosím e-mailem, adresu najdete v části Kontakt.'); }
+      if (chosen.length) { e.preventDefault(); showErr('Váš prohlížeč nepodporuje přikládání souborů. Pošlete je prosím e-mailem, adresu najdete v části Kontakt.'); return; }
     }
+    sending = true; btn.disabled = true; btn.textContent = 'Odesílám…';
+    timer = setTimeout(function () { if (sending) done(false); }, 90000);
   });
-  if (location.hash === '#odeslano') {
-    document.getElementById('sent').hidden = false;
-    document.getElementById('kontakt').scrollIntoView();
-  }
 })();
 </script>
 
 <div class="cookiebar" id="cookiebar" role="dialog" aria-labelledby="cb-title" aria-describedby="cb-text" hidden>
   <div class="wrap">
     <h2 id="cb-title">Cookies na tomto webu</h2>
-    <p id="cb-text">Tento web v současnosti cookies nepoužívá. Jedinou výjimkou je ověření Google reCAPTCHA po odeslání poptávkového formuláře, které probíhá na stránce služby FormSubmit. Volbu níže si uložíme pro případné budoucí funkce webu. Podrobnosti najdete v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</p>
+    <p id="cb-text">Tento web v současnosti cookies nepoužívá, a to ani u poptávkového formuláře. Volbu níže si uložíme pro případné budoucí funkce webu. Podrobnosti najdete v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</p>
     <div class="cb-details" id="cb-details" hidden>
       <label class="cb-cat" for="cb-nec"><input id="cb-nec" type="checkbox" checked disabled><b>Nezbytné</b><span>Zajišťují základní fungování webu a uložení vaší volby. Nelze je vypnout.</span></label>
       <label class="cb-cat" for="cb-ana"><input id="cb-ana" type="checkbox"><b>Analytické</b><span>Měření návštěvnosti. Zatím nepoužíváme, kategorie je připravena pro budoucí funkce webu.</span></label>
       <label class="cb-cat" for="cb-mkt"><input id="cb-mkt" type="checkbox"><b>Marketingové</b><span>Reklama a remarketing. Zatím nepoužíváme, kategorie je připravena pro budoucí funkce webu.</span></label>
-      <p class="cb-note"><b>Poznámka:</b> Web cookies nepoužívá s výjimkou ověření reCAPTCHA při odeslání formuláře. Na to se ptáme zvlášť zaškrtávacím políčkem přímo ve formuláři. Toto okno je předpřipravené pro budoucí funkce webu, například měření návštěvnosti. Do té doby vaše volba nic nezapíná.</p>
+      <p class="cb-note"><b>Poznámka:</b> Web cookies nepoužívá. Toto okno je předpřipravené pro budoucí funkce webu, například měření návštěvnosti. Do té doby vaše volba nic nezapíná.</p>
     </div>
     <div class="cb-actions">
       <button type="button" class="cb-accept" id="cb-accept">Přijmout vše</button>
