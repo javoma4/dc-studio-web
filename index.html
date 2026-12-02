@@ -58,12 +58,10 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .brand svg { width: 34px; height: 34px; flex: none; }
 .brand b { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.01em; white-space: nowrap; }
 .brand small { font-family: var(--f-mono); font-size: 0.72rem; opacity: 0.75; letter-spacing: 0.06em; }
-.pbadge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border: 1px solid rgba(240,240,236,0.25); text-decoration: none; color: var(--on-blueprint); }
+.pbadge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border: 1px solid rgba(240,240,236,0.25); text-decoration: none; color: var(--on-blueprint); }
 .pbadge:hover { border-color: var(--sun); }
 .pbadge svg { width: 22px; height: 26px; flex: none; }
-.pbadge span { display: grid; line-height: 1.15; }
-.pbadge small { font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
-.pbadge b { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; }
+.pbadge b { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; line-height: 1; }
 @media (max-width: 900px) { .pbadge { order: 3; } }
 nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 nav a { text-decoration: none; font-size: 0.95rem; opacity: 0.85; }
@@ -121,7 +119,33 @@ section.block { padding-block: 72px; }
 .note { margin-top: 16px; font-size: 0.85rem; color: var(--muted); font-family: var(--f-mono); }
 
 /* Contact as title block */
-.contact .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+.contact .wrap { display: grid; grid-template-columns: 1fr 1.15fr; grid-template-areas: "head form" "info form" "partner partner"; grid-template-rows: auto 1fr auto; gap: 32px 48px; align-items: start; }
+.contact .head { grid-area: head; }
+.contact .info { grid-area: info; display: grid; gap: 14px; min-width: 0; }
+.contact .info h3 { font-size: 1.5rem; font-weight: 700; }
+.contact .partner { grid-area: partner; }
+.qform { grid-area: form; display: grid; gap: 16px; padding: 28px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.qform .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.qform label { display: grid; gap: 6px; align-content: start; font-size: 0.85rem; font-weight: 600; min-width: 0; }
+.qform label span.opt { font-weight: 400; color: var(--muted); }
+.qform input, .qform select, .qform textarea { font: 400 1rem var(--f-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 10px 12px; width: 100%; min-width: 0; }
+.qform textarea { min-height: 130px; resize: vertical; }
+.qform input:focus, .qform select:focus, .qform textarea:focus { outline: 2px solid var(--sun); outline-offset: 0; border-color: transparent; }
+.drop { display: grid; gap: 6px; padding: 16px; border: 1px dashed var(--muted); background: var(--paper); cursor: pointer; text-align: left; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop:focus-within { outline: 2px solid var(--sun); }
+.drop strong { font-family: var(--f-display); font-weight: 600; }
+.drop small { color: var(--muted); font-weight: 400; }
+.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.88rem; font-family: var(--f-mono); }
+.files li { display: flex; justify-content: space-between; gap: 10px; }
+.files li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ferr { color: #C0392B; font-size: 0.88rem; font-weight: 600; }
+.fnote { font-size: 0.82rem; color: var(--muted); }
+.fnote a { color: var(--copper); }
+.qform .btn.primary { justify-self: start; cursor: pointer; font: 600 1rem var(--f-body); }
+.hp { position: absolute; left: -9999px; }
+.sent { padding: 18px; border: 2px solid var(--sun); background: var(--copper-soft); }
+.sent strong { font-family: var(--f-display); }
 .titleblock { border: 2px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); min-width: 0; }
 .titleblock div { padding: 12px 14px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); min-width: 0; overflow-wrap: anywhere; }
 .titleblock div:nth-child(2n) { border-right: 0; }
@@ -131,8 +155,9 @@ section.block { padding-block: 72px; }
 .titleblock b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .ph { background: var(--copper-soft); color: var(--copper); padding: 0 4px; font-weight: 500; }
 
-.partner { margin-top: 28px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface); }
+.partner { margin-top: 0; display: flex; justify-content: center; gap: 14px; align-items: center; flex-wrap: wrap; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface); }
 .partner a { font-weight: 600; color: var(--copper); text-underline-offset: 4px; }
+section[id] { scroll-margin-top: 80px; }
 .legal { border-top: 1px solid var(--line); }
 .legal-close { justify-self: start; margin-top: 6px; font: 600 0.9rem var(--f-body); padding: 8px 14px; background: transparent; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
 .legal-close:hover { border-color: var(--ink); }
@@ -151,6 +176,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
 
 @media (max-width: 900px) {
   .hero .wrap, .contact .wrap, .focus-grid { grid-template-columns: 1fr; }
+  .contact .wrap { grid-template-areas: "head" "form" "info" "partner"; }
   .services, .refs { grid-template-columns: 1fr; }
   .svc, .svc + .svc { padding: 22px 0; border-left: 0; }
   .steps { grid-template-columns: 1fr 1fr; }
@@ -158,8 +184,12 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
 @media (max-width: 520px) {
   nav ul { gap: 14px; }
   .brand small { display: none; }
+  header.top { position: static; }
+  section[id] { scroll-margin-top: 0; }
   .steps { grid-template-columns: 1fr; }
   .titleblock { grid-template-columns: 1fr; }
+  .qform { padding: 20px 16px; }
+  .qform .row { grid-template-columns: 1fr; }
   .titleblock div { border-right: 0; }
   section.block { padding-block: 52px; }
 }
@@ -174,7 +204,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
       <b>DC-STUDIO</b><small>PROJEKTOVÁNÍ · FVE · LPS</small></a>
     <a class="pbadge" href="https://www.protectalab.cz" target="_blank" rel="noopener">
       <svg viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1.5 L20 5 V12 C20 18 16 22.5 11 24.5 C6 22.5 2 18 2 12 V5 Z" fill="none" stroke="#FDBE4A" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 6.5 L8 13.5 H11.5 L10 19.5 L15 11.5 H11.5 Z" fill="#FDBE4A"/></svg>
-      <span><small>Můj další projekt</small><b>protectalab.cz ↗</b></span>
+      <b>protectalab.cz ↗</b>
     </a>
     <nav aria-label="Hlavní menu">
       <ul>
@@ -342,19 +372,60 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
 <section class="block contact" id="kontakt">
   <div class="wrap">
     <div class="head" style="margin-bottom:0">
-      <p class="label">Kontakt</p>
+      <p class="label">Poptávka</p>
       <h2>Pošlete poptávku</h2>
       <p>Stačí pár vět o objektu a co potřebujete. Pomůže fotka střechy nebo rozvaděče a roční spotřeba elektřiny.</p>
     </div>
-    <div class="titleblock" aria-label="Kontaktní údaje">
-      <div class="wide"><span>Firma</span><b>Ing. Martin Javorček · DC-STUDIO</b></div>
-      <div><span>Telefon</span><b>+420 732 933 177</b></div>
-      <div><span>E-mail</span><b>javorcek@gmail.com</b></div>
-      <div><span>IČO</span><b>21548331</b></div>
-      <div><span>Působnost</span><b><span class="ph">[kraj / okres]</span></b></div>
-      <div class="wide"><span>Sídlo</span><b>Na Vozovce 265/38, Olomouc</b></div>
+    <form class="qform" id="poptavka" action="https://formsubmit.co/javorcek@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" value="Nová poptávka z dc-studio.cz">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://dc-studio.cz/#odeslano">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="sent" id="sent" hidden><strong>Děkujeme, poptávka je odeslaná.</strong> Ozveme se vám do dvou pracovních dnů.</div>
+      <div class="row">
+        <label for="f-name"><span class="lt">Jméno a příjmení / firma</span><input id="f-name" name="Jméno" type="text" autocomplete="name" required></label>
+        <label for="f-phone"><span class="lt">Telefon <span class="opt">(nepovinné)</span></span><input id="f-phone" name="Telefon" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label for="f-email"><span class="lt">E-mail</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-place"><span class="lt">Místo realizace <span class="opt">(obec)</span></span><input id="f-place" name="Místo realizace" type="text"></label>
+      </div>
+      <label for="f-type"><span class="lt">O co máte zájem</span>
+        <select id="f-type" name="Typ poptávky">
+          <option>Fotovoltaická elektrárna</option>
+          <option>Hromosvod / ochrana před bleskem</option>
+          <option>FVE i hromosvod</option>
+          <option>Projektová dokumentace</option>
+          <option>Servis nebo oprava</option>
+          <option>Jiné elektro</option>
+        </select>
+      </label>
+      <label for="f-msg"><span class="lt">Popis poptávky</span><textarea id="f-msg" name="Zpráva" placeholder="Typ objektu, co potřebujete, případně roční spotřeba elektřiny" required></textarea></label>
+      <label class="drop" for="f-files">
+        <strong>Přiložit soubory</strong>
+        <small>Fotky střechy nebo rozvaděče, výkresy, PDF. Nejvýše 5 souborů, celkem do 10 MB.</small>
+        <input id="f-files" type="file" multiple accept="image/*,.pdf,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.zip">
+      </label>
+      <ul class="files" id="f-list"></ul>
+      <div id="f-slots" hidden>
+        <input type="file" name="attachment1"><input type="file" name="attachment2"><input type="file" name="attachment3"><input type="file" name="attachment4"><input type="file" name="attachment5">
+      </div>
+      <p class="ferr" id="f-err" role="alert" hidden></p>
+      <p class="fnote">Po odeslání proběhne krátké ověření, že nejste robot (reCAPTCHA). Informace o zpracování osobních údajů najdete v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</p>
+      <button type="submit" class="btn primary">Odeslat poptávku</button>
+    </form>
+    <div class="info">
+      <h3>Kontakt</h3>
+      <div class="titleblock" aria-label="Kontaktní údaje">
+        <div class="wide"><span>Firma</span><b>Ing. Martin Javorček · DC-STUDIO</b></div>
+        <div><span>Telefon</span><b>+420 732 933 177</b></div>
+        <div><span>E-mail</span><b>javorcek@gmail.com</b></div>
+        <div><span>IČO</span><b>21548331</b></div>
+        <div><span>Působnost</span><b><span class="ph">[kraj / okres]</span></b></div>
+        <div class="wide"><span>Sídlo</span><b>Na Vozovce 265/38, Olomouc</b></div>
+      </div>
     </div>
-    <p class="partner" style="grid-column:1/-1"><span class="label">Můj další projekt</span><a href="https://www.protectalab.cz" target="_blank" rel="noopener">www.protectalab.cz</a></p>
+    <p class="partner"><a href="https://www.protectalab.cz" target="_blank" rel="noopener">www.protectalab.cz</a></p>
   </div>
 </section>
 
@@ -378,14 +449,14 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         <summary>Ochrana osobních údajů</summary>
         <div class="body">
           <p>Správcem osobních údajů je Ing. Martin Javorček, IČO 21548331. Kontakt pro dotazy k osobním údajům: javorcek@gmail.com.</p>
-          <p><b>Jaké údaje a proč.</b> Když nás kontaktujete e-mailem nebo telefonicky, zpracováváme údaje, které nám sdělíte (jméno, kontakt, adresu objektu, popis poptávky, případně fotografie). Používáme je k vyřízení poptávky, k přípravě nabídky a k plnění smlouvy.</p>
+          <p><b>Jaké údaje a proč.</b> Když nás kontaktujete přes formulář, e-mailem nebo telefonicky, zpracováváme údaje, které nám sdělíte (jméno, kontakt, místo realizace, popis poptávky a přiložené soubory). Používáme je k vyřízení poptávky, k přípravě nabídky a k plnění smlouvy.</p>
           <ul>
             <li>Vyřízení poptávky a plnění smlouvy: čl. 6 odst. 1 písm. b) GDPR</li>
             <li>Účetní a daňové povinnosti: čl. 6 odst. 1 písm. c) GDPR</li>
             <li>Ochrana našich právních nároků: čl. 6 odst. 1 písm. f) GDPR</li>
           </ul>
           <p><b>Jak dlouho.</b> Poptávky, ze kterých nevznikne zakázka, mažeme nejpozději po 1 roce. Údaje ze zakázek uchováváme po dobu stanovenou právními předpisy (účetní doklady 10 let) a po dobu promlčení případných nároků.</p>
-          <p><b>Komu je předáváme.</b> Údaje neprodáváme ani nepředáváme k marketingu. Mohou k nim mít přístup naši technologičtí dodavatelé (poskytovatel e-mailu a hostingu webu), účetní a v nezbytném rozsahu distributor elektřiny při žádosti o připojení FVE.</p>
+          <p><b>Komu je předáváme.</b> Údaje neprodáváme ani nepředáváme k marketingu. Mohou k nim mít přístup naši technologičtí dodavatelé (poskytovatel e-mailu, hostingu webu a služba FormSubmit, přes kterou formulář doručuje poptávky e-mailem), účetní a v nezbytném rozsahu distributor elektřiny při žádosti o připojení FVE.</p>
           <p><b>Vaše práva.</b> Máte právo na přístup k údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (www.uoou.gov.cz).</p>
         </div>
       </details>
@@ -393,6 +464,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
         <summary>Cookies</summary>
         <div class="body">
           <p>Tento web nepoužívá cookies ani analytické a reklamní nástroje a nesleduje vaše chování. Proto se vás neptáme na souhlas s cookies.</p>
+          <p>Po odeslání poptávkového formuláře se zobrazí ověřovací stránka služby FormSubmit s Google reCAPTCHA, která chrání formulář před spamem. Na této stránce může Google používat vlastní cookies podle svých zásad.</p>
           <p>Poskytovatel hostingu může při zobrazení stránky technicky zaznamenat IP adresu a údaje o prohlížeči, a to pouze pro zajištění provozu a bezpečnosti.</p>
         </div>
       </details>
@@ -435,6 +507,68 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
   function fromHash() { if (location.hash === '#pravni-informace') show(true); }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+})();
+</script>
+
+<script>
+(function () {
+  var MAX_FILES = 5, MAX_BYTES = 10 * 1024 * 1024;
+  var form = document.getElementById('poptavka');
+  var picker = document.getElementById('f-files');
+  var list = document.getElementById('f-list');
+  var err = document.getElementById('f-err');
+  var slots = document.querySelectorAll('#f-slots input');
+  var chosen = [];
+  function fmt(b) { return b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.ceil(b / 1024) + ' kB'; }
+  function total() { return chosen.reduce(function (a, f) { return a + f.size; }, 0); }
+  function showErr(t) { err.textContent = t; err.hidden = !t; }
+  function render() {
+    list.innerHTML = '';
+    chosen.forEach(function (f, i) {
+      var li = document.createElement('li');
+      var n = document.createElement('span'); n.textContent = f.name;
+      var r = document.createElement('span'); r.textContent = fmt(f.size) + ' ';
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = 'odebrat';
+      x.style.cssText = 'background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit';
+      x.addEventListener('click', function () { chosen.splice(i, 1); if (total() <= MAX_BYTES) showErr(''); render(); });
+      r.appendChild(x); li.appendChild(n); li.appendChild(r); list.appendChild(li);
+    });
+    if (chosen.length) {
+      var t = document.createElement('li');
+      t.innerHTML = '<span>Celkem</span><span></span>';
+      t.lastChild.textContent = chosen.length + ' / ' + MAX_FILES + ' · ' + fmt(total()) + ' / 10 MB';
+      list.appendChild(t);
+    }
+  }
+  picker.addEventListener('change', function () {
+    var add = Array.prototype.slice.call(picker.files);
+    picker.value = '';
+    var next = chosen.concat(add);
+    if (next.length > MAX_FILES) { showErr('Můžete přiložit nejvýše 5 souborů.'); next = next.slice(0, MAX_FILES); }
+    else showErr('');
+    chosen = next;
+    if (total() > MAX_BYTES) showErr('Přílohy mají dohromady víc než 10 MB. Odeberte některý soubor nebo fotky zmenšete.');
+    render();
+  });
+  form.addEventListener('submit', function (e) {
+    showErr('');
+    if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+    if (chosen.length > MAX_FILES || total() > MAX_BYTES) { e.preventDefault(); showErr('Přílohy překračují limit 5 souborů nebo 10 MB.'); return; }
+    try {
+      slots.forEach(function (s, i) {
+        var dt = new DataTransfer();
+        if (chosen[i]) dt.items.add(chosen[i]);
+        s.files = dt.files;
+        s.disabled = !chosen[i];
+      });
+    } catch (x) {
+      if (chosen.length) { e.preventDefault(); showErr('Váš prohlížeč nepodporuje přikládání souborů. Pošlete je prosím e-mailem na javorcek@gmail.com.'); }
+    }
+  });
+  if (location.hash === '#odeslano') {
+    document.getElementById('sent').hidden = false;
+    document.getElementById('kontakt').scrollIntoView();
+  }
 })();
 </script>
 </body>
