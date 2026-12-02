@@ -179,6 +179,23 @@ section[id] { scroll-margin-top: 80px; }
 .legal .body { padding-bottom: 20px; display: grid; gap: 10px; color: var(--muted); font-size: 0.95rem; max-width: 70ch; }
 .legal .body ul { margin: 0; padding-left: 18px; }
 .legal .body b { color: var(--ink); font-weight: 600; }
+.cookiebar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; background: var(--blueprint); color: var(--on-blueprint); border-top: 2px solid var(--sun); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -8px 24px rgba(0,0,0,0.25); }
+.cookiebar .wrap { display: grid; gap: 14px; padding-block: 18px; }
+.cookiebar h2 { font-size: 1.1rem; font-weight: 700; }
+.cookiebar p { font-size: 0.92rem; opacity: 0.9; max-width: 75ch; }
+.cookiebar a { color: var(--sun); }
+.cb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cb-actions button { font: 600 0.92rem var(--f-body); padding: 10px 16px; cursor: pointer; border: 2px solid var(--sun); }
+.cb-accept { background: var(--sun); color: #141414; }
+.cb-reject, .cb-more { background: transparent; color: var(--on-blueprint); border-color: rgba(240,240,236,0.4) !important; }
+.cb-details { display: grid; gap: 10px; font-size: 0.9rem; }
+.cb-cat { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; padding: 10px 12px; border: 1px solid rgba(240,240,236,0.18); }
+.cb-cat input { width: 18px; height: 18px; margin-top: 2px; accent-color: #FDBE4A; }
+.cb-cat b { font-family: var(--f-display); font-weight: 600; }
+.cb-cat span { grid-column: 2; opacity: 0.8; font-size: 0.86rem; }
+.cb-note { font-size: 0.86rem; padding: 10px 12px; background: rgba(253,190,74,0.12); border-left: 3px solid var(--sun); }
+.cookiebar .wrap { max-height: 80vh; overflow-y: auto; }
+footer button.linklike { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 footer { background: var(--blueprint); color: var(--on-blueprint); }
 footer a { text-underline-offset: 3px; }
 footer .wrap { padding-block: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; opacity: 0.85; }
@@ -472,7 +489,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
       <details>
         <summary>Cookies</summary>
         <div class="body">
-          <p>Tento web nepoužívá cookies ani analytické a reklamní nástroje a nesleduje vaše chování. Proto se vás neptáme na souhlas s cookies.</p>
+          <p>Tento web nepoužívá cookies ani analytické a reklamní nástroje a nesleduje vaše chování. Okno s nastavením cookies je předpřipravené pro budoucí funkce webu. Vaši volbu si ukládáme jen ve vašem prohlížeči (localStorage), abychom se neptali opakovaně, a změnit ji můžete kdykoli přes odkaz Nastavení cookies v patičce.</p>
           <p>Výjimkou je odeslání poptávkového formuláře. Teprve po vašem souhlasu zaškrtnutím políčka a odeslání se otevře ověřovací stránka služby FormSubmit s Google reCAPTCHA, která chrání formulář před spamem. Tato stránka už není součástí našeho webu a Google na ní může používat vlastní cookies a zpracovávat údaje podle svých zásad (policies.google.com/privacy). Pokud souhlas nechcete dát, pošlete nám poptávku e-mailem nebo zavolejte.</p>
           <p>Poskytovatel hostingu může při zobrazení stránky technicky zaznamenat IP adresu a údaje o prohlížeči, a to pouze pro zajištění provozu a bezpečnosti.</p>
         </div>
@@ -490,7 +507,7 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
 <footer>
   <div class="wrap">
     <span>© 2026 Ing. Martin Javorček · IČO 21548331 · <a href="#pravni-informace" id="legal-open" aria-controls="pravni-informace" aria-expanded="false">Právní informace</a> · <a href="https://www.protectalab.cz" target="_blank" rel="noopener">protectalab.cz</a></span>
-    <span>Web nepoužívá cookies · Projektování · Realizace · Servis elektro</span>
+    <span>Web nepoužívá cookies · <button type="button" class="linklike" id="cb-open">Nastavení cookies</button> · Projektování · Realizace · Servis elektro</span>
   </div>
 </footer>
 
@@ -578,6 +595,55 @@ footer .wrap { padding-block: 22px; display: flex; justify-content: space-betwee
     document.getElementById('sent').hidden = false;
     document.getElementById('kontakt').scrollIntoView();
   }
+})();
+</script>
+
+<div class="cookiebar" id="cookiebar" role="dialog" aria-labelledby="cb-title" aria-describedby="cb-text" hidden>
+  <div class="wrap">
+    <h2 id="cb-title">Cookies na tomto webu</h2>
+    <p id="cb-text">Tento web v současnosti cookies nepoužívá. Jedinou výjimkou je ověření Google reCAPTCHA po odeslání poptávkového formuláře, které probíhá na stránce služby FormSubmit. Volbu níže si uložíme pro případné budoucí funkce webu. Podrobnosti najdete v <a href="#pravni-informace" class="legal-link">právních informacích</a>.</p>
+    <div class="cb-details" id="cb-details" hidden>
+      <label class="cb-cat" for="cb-nec"><input id="cb-nec" type="checkbox" checked disabled><b>Nezbytné</b><span>Zajišťují základní fungování webu a uložení vaší volby. Nelze je vypnout.</span></label>
+      <label class="cb-cat" for="cb-ana"><input id="cb-ana" type="checkbox"><b>Analytické</b><span>Měření návštěvnosti. Zatím nepoužíváme, kategorie je připravena pro budoucí funkce webu.</span></label>
+      <label class="cb-cat" for="cb-mkt"><input id="cb-mkt" type="checkbox"><b>Marketingové</b><span>Reklama a remarketing. Zatím nepoužíváme, kategorie je připravena pro budoucí funkce webu.</span></label>
+      <p class="cb-note"><b>Poznámka:</b> Web cookies nepoužívá s výjimkou ověření reCAPTCHA při odeslání formuláře. Na to se ptáme zvlášť zaškrtávacím políčkem přímo ve formuláři. Toto okno je předpřipravené pro budoucí funkce webu, například měření návštěvnosti. Do té doby vaše volba nic nezapíná.</p>
+    </div>
+    <div class="cb-actions">
+      <button type="button" class="cb-accept" id="cb-accept">Přijmout vše</button>
+      <button type="button" class="cb-reject" id="cb-reject">Odmítnout volitelné</button>
+      <button type="button" class="cb-more" id="cb-more" aria-expanded="false" aria-controls="cb-details">Podrobnosti a nastavení</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'dc-cookie-consent', VER = 1;
+  var bar = document.getElementById('cookiebar');
+  var details = document.getElementById('cb-details');
+  var more = document.getElementById('cb-more');
+  var ana = document.getElementById('cb-ana'), mkt = document.getElementById('cb-mkt');
+  function read() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && v.v === VER ? v : null; } catch (e) { return null; } }
+  function save(a, m) {
+    var v = { v: VER, analytics: !!a, marketing: !!m, ts: new Date().toISOString() };
+    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+    window.dcConsent = v; bar.hidden = true;
+    document.dispatchEvent(new CustomEvent('dc-consent', { detail: v }));
+  }
+  function open(showDetails) {
+    var v = read(); ana.checked = !!(v && v.analytics); mkt.checked = !!(v && v.marketing);
+    details.hidden = !showDetails; more.setAttribute('aria-expanded', String(!!showDetails));
+    more.textContent = showDetails ? 'Uložit výběr' : 'Podrobnosti a nastavení';
+    bar.hidden = false;
+  }
+  document.getElementById('cb-accept').addEventListener('click', function () { save(true, true); });
+  document.getElementById('cb-reject').addEventListener('click', function () { save(false, false); });
+  more.addEventListener('click', function () {
+    if (details.hidden) { open(true); } else { save(ana.checked, mkt.checked); }
+  });
+  document.getElementById('cb-open').addEventListener('click', function () { open(true); });
+  window.dcConsent = read();
+  if (!window.dcConsent) open(false);
 })();
 </script>
 </body>
